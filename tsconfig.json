@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext", // 必须
+    "moduleResolution": "nodenext", // 必须
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+
+    "allowImportingTsExtensions": true, // 允许导入带有扩展名的 TypeScript 文件
+    "resolveJsonModule": true, // 允许导入 JSON 模块
+    "noEmit": true // 不生成输出文件
+  },
+  "exclude": ["node_modules"],
+  "include": [
+    "src/**/*",
+    "scripts/**/*",
+    "test/generateLockFile",
+    "test/render",
+    "test/workDir"
+  ]
+}

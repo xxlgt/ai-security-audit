@@ -1,0 +1,52 @@
+### `<%- item.name %>`
+
+**漏洞描述**：
+<% item.problems.forEach((problem) => { %>
+- <%- problem.title %>
+  - npm漏洞编号：`<%- problem.source %>`
+  - 漏洞详细说明：<%- problem.url %>
+  - 漏洞等级：<%- severityLevels[problem.severity] %>
+  - 受影响的版本：`<%- problem.range %>`
+<% }); %>
+
+**依赖关系**：
+<% if (item.depChains.length === 0) { %>
+  <% if (item.name === packageJson.name) { %>
+    当前工程
+  <% } else { %>
+    - `<%- packageJson.name %>` / `<%- item.name %>`
+  <% } %>
+<% } else { %>
+```mermaid
+graph TD
+<% const set = new Set(); %>
+<% item.depChains.forEach((chain) => { 
+     for (let i = 0; i < chain.length - 1; i++) { 
+       const from = chain[i];
+       const to = chain[i+1];
+
+       // 转换成合法 Mermaid 节点 ID
+       const fromId = 'node_' + from.replace(/[^a-zA-Z0-9]/g, '_');
+       const toId = 'node_' + to.replace(/[^a-zA-Z0-9]/g, '_');
+
+       const toLabel = (i === chain.length - 2)
+         ? toId+`["${to} (vulnerable)"]`
+         : toId+`["${to}"]`;
+
+       // 创建唯一标识连接的键
+       const connectionKey = `${fromId}->${toId}`;
+
+       // 只有当连接不存在时才输出并添加到Set中
+       if (!set.has(connectionKey)) {
+         set.add(connectionKey);
+%>
+<%- fromId %><%- `["${from}"]` %> --> <%- toLabel %>
+<%   } 
+     }
+}); %>
+```
+<% } %>
+
+**漏洞包所在目录**：
+<% item.nodes.forEach((path) => { %>- `<%- path %>`<% }); %>
+<%= '\n' %>

@@ -1,0 +1,63 @@
+{
+  "name": "ai-security-audit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "基于 MCP 的前端依赖安全审计工具，支持本地工程与远程仓库，输出标准化 Markdown 报告",
+  "bin": {
+    "aisa-audit": "./dist/aisa-audit.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node --loader ts-node/esm ./src/mcpServer.ts",
+    "build": "rollup -c",
+    "clean": "node -e \"import('node:fs/promises').then(fs=>fs.rm('dist',{recursive:true,force:true}))\"",
+    "test": "vitest run",
+    "validate": "node ./dist/aisa-audit.mjs validate --file test/entry/audit.md"
+  },
+  "keywords": [
+    "security-audit",
+    "npm-audit",
+    "mcp",
+    "dependency-audit",
+    "frontend",
+    "aisa"
+  ],
+  "author": "xxlgt <3206326432@qq.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xxl/ai-security-audit.git"
+  },
+  "homepage": "https://github.com/xxl/ai-security-audit#readme",
+  "bugs": {
+    "url": "https://github.com/xxl/ai-security-audit/issues"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "ejs": "^3.1.10",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "@rollup/plugin-terser": "^1.0.0",
+    "@rollup/plugin-typescript": "^12.1.0",
+    "@types/ejs": "^3.1.5",
+    "@types/node": "^24.4.0",
+    "rollup": "^4.0.0",
+    "rollup-plugin-clear": "^2.0.7",
+    "rollup-plugin-copy": "^3.5.0",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.8.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

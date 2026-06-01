@@ -1,0 +1,51 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Dependency directories
+node_modules/
+.pnpm-store/
+
+# Lock files（项目使用 pnpm，忽略其他包管理器锁文件）
+package-lock.json
+yarn.lock
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Runtime / temporary directories
+work/          # 审计流程临时工作目录（src/workDir）
+temp/
+
+# Test & coverage
+coverage/
+src/**/test/*.md
+test/entry/*-audit*.md
+!test/entry/audit.md
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated docs
+docs/
+
+# IDE & editor
+.idea/
+.vscode/
+.agents/
+.claude/
+.cursor/
+.trae/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
